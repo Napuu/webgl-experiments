@@ -8,6 +8,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        fell: resolve(__dirname, "src/fell/index.html"),
         particles1: resolve(__dirname, "src/particles1/index.html"),
         particles2: resolve(__dirname, "src/particles2/index.html"),
         main: resolve(__dirname, "src/index.html"),

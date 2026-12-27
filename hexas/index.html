@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hexas</title>
+    <style>
+      body {
+        margin: 0;
+        background: #030613;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+    </style>
+    <script type="module" crossorigin src="/webgl-experiments/assets/hexas.e80954d6.js"></script>
+    <link rel="modulepreload" crossorigin href="/webgl-experiments/assets/modulepreload-polyfill.c7c6310f.js">
+    <link rel="stylesheet" href="/webgl-experiments/assets/index.cf696d15.css">
+  </head>
+  <body>
+    <canvas
+      aria-label="Four bots playing successive games of Hexas on a luminous triangular grid. Drag to rotate and tilt. Tap for controls. Click or press Space to toggle audio. Press M to toggle music and S to toggle piece sounds. Plus and minus adjust turn speed. Zero resets it."
+    ></canvas>
+    <div id="controls" role="group" aria-label="Playback controls">
+      <button id="slower" aria-label="Slower turns">−</button>
+      <button id="pace" aria-label="Reset turn speed"></button>
+      <button id="faster" aria-label="Faster turns">+</button>
+      <button id="effects" aria-pressed="false">SFX</button>
+      <button id="music" aria-pressed="false">Music</button>
+    </div>
+    
+  </body>
+</html>

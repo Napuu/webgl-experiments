@@ -5,6 +5,7 @@ import eslint from "vite-plugin-eslint";
 
 export default defineConfig({
   root: "src",
+  publicDir: resolve(__dirname, "public"),
   build: {
     rollupOptions: {
       input: {

@@ -237,17 +237,17 @@ function prepare(match: Move[]) {
 let pieces: ReturnType<typeof prepare> = [];
 // Seconds per phase. Below the default, both the pause and flight stretch.
 const timings = [
-  { gap: 2.5, flight: 1 },
-  { gap: 1.65, flight: 0.86 },
-  { gap: 1.05, flight: 0.74 },
-  { gap: 0.68, flight: 0.64 },
-  { gap: 0.43, flight: 0.56 },
-  { gap: 0.26, flight: 0.51 },
-  { gap: 0.16, flight: 0.48 },
-  { gap: 0.11, flight: 0.47 },
-  { gap: 0.07, flight: 0.46 },
-  { gap: 0.04, flight: 0.45 },
-  { gap: 0.015, flight: 0.44 },
+  { gap: 2.5, flight: 1.5 },
+  { gap: 1.65, flight: 1.28 },
+  { gap: 1.05, flight: 1.08 },
+  { gap: 0.68, flight: 0.92 },
+  { gap: 0.43, flight: 0.79 },
+  { gap: 0.26, flight: 0.71 },
+  { gap: 0.16, flight: 0.66 },
+  { gap: 0.11, flight: 0.65 },
+  { gap: 0.07, flight: 0.63 },
+  { gap: 0.04, flight: 0.62 },
+  { gap: 0.015, flight: 0.6 },
 ];
 const defaultPace = 6;
 let pace = defaultPace;

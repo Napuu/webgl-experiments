@@ -1,3 +1,4 @@
+uniform vec4 current;
 uniform float time;
 uniform float size;
 uniform vec2 pointer;
@@ -31,9 +32,12 @@ void main() {
   // Cast the pointer ray to each parcel's depth.
   vec2 center = -view.z * pointer / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
   vec2 d = view.xy - center;
-  float swirl = strength * exp(-dot(d,d)*0.45);
-  view.xy = center + rotateBy(5.0*swirl)*d;
-  view.z += 1.5*swirl;
+  float dz = -view.z - current.x;
+  float eddy = sin(dot(view, vec3(1.2, -0.8, 0.7)) + t*1.3);
+  float swirl = strength * exp(-dot(d,d)*current.w - 0.045*dz*dz);
+  swirl *= 0.85 + 0.15*eddy;
+  view.xy = center + rotateBy(5.0*current.y*swirl)*d;
+  view.z += (current.z + 0.6*eddy)*swirl;
   gl_Position = projectionMatrix * vec4(view, 1.0);
   float depth = -view.z;
   gl_PointSize = size * clamp(sqrt(8.0 / max(depth, 0.1)), 0.75, 1.85);

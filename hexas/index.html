@@ -46,6 +46,14 @@
         background: #030613;
         overflow: hidden;
       }
+      video {
+        width: 100%;
+        height: 100vh;
+        object-fit: contain;
+      }
+      body.video canvas, body.video #controls, body:not(.video) video {
+        display: none;
+      }
       canvas {
         display: block;
         width: 100vw;
@@ -55,10 +63,8 @@
         user-select: none;
       }
     </style>
-    <script type="module" crossorigin src="/webgl-experiments/assets/hexas.939e954e.js"></script>
+    <script type="module" crossorigin src="/webgl-experiments/assets/hexas.36f07cba.js"></script>
     <link rel="modulepreload" crossorigin href="/webgl-experiments/assets/modulepreload-polyfill.c7c6310f.js">
-    <link rel="modulepreload" crossorigin href="/webgl-experiments/assets/three.module.0e95c56b.js">
-    <link rel="stylesheet" href="/webgl-experiments/assets/index.cf696d15.css">
   </head>
   <body>
     <canvas
@@ -71,6 +77,39 @@
       <button id="effects" aria-pressed="false">SFX</button>
       <button id="music" aria-pressed="false">Music</button>
     </div>
+    <video muted autoplay loop playsinline aria-label="Hexas replay"></video>
+    <!-- Keep this usable even when the browser cannot parse the module bundle. -->
+    <script>
+      (function () {
+        var video = document.querySelector("video");
+        var canvas = document.querySelector("canvas");
+        var timer = setTimeout(replay, 15000);
+        function replay() {
+          clearTimeout(timer);
+          if (video.src) return;
+          document.body.className = "video";
+          video.muted = true;
+          video.poster = "../previews/hexas.jpg";
+          video.src = "../hexas.mp4";
+          function enableControls() {
+            video.controls = true;
+            video.focus();
+          }
+          var playback = video.play();
+          if (playback && playback.catch) playback.catch(enableControls);
+        }
+        var tv = /smart[- ]?tv|hbbtv|netcast|web0s|webos|tizen|android tv|googletv|viera|aft[a-z0-9]+\b/i;
+        if (/[?&]video(=1)?(&|$)/.test(location.search) ||
+            (tv.test(navigator.userAgent) && !/[?&]live(=1)?(&|$)/.test(location.search))) {
+          replay();
+        }
+        canvas.addEventListener("webglcontextlost", replay);
+        canvas.addEventListener("hexasfailed", replay);
+        canvas.addEventListener("hexasready", function () {
+          clearTimeout(timer);
+        });
+      })();
+    </script>
     
   </body>
 </html>

@@ -1,0 +1,1 @@
+function n(){let o=1-Math.random(),t=Math.random();return Math.sqrt(-2*Math.log(o))*Math.cos(2*Math.PI*t)}const a=o=>{console.warn(o)},e=o=>{console.log(1),o.width=window.innerWidth*1,o.height=window.innerHeight*1,console.log(document.body.clientHeight)},r=(o,t)=>(t===void 0&&(t=o,o=0),Math.random()*(t-o)+o);export{r as a,a as e,n as g,e as r};

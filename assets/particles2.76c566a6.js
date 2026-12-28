@@ -1,4 +1,4 @@
-import"./modulepreload-polyfill.c7c6310f.js";import{c as I,m as F,a as g,o as rn}from"./webglBoilerplate.1e3603dd.js";import{S as sn,e as p,r as $,a as cn,g as h}from"./utils.02eac6a7.js";var ln=`#version 300 es
+import"./modulepreload-polyfill.c7c6310f.js";import{c as I,m as F,a as g,o as rn}from"./webglBoilerplate.1e3603dd.js";import{S as sn}from"./stats.min.9233e90c.js";import{e as p,r as $,a as cn,g as h}from"./utils.40719b00.js";var ln=`#version 300 es
 in vec2 oldPosition;
 in vec2 oldVelocity;
 

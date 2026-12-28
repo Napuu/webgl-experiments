@@ -405,8 +405,14 @@ function animate(dt: number) {
   glows.instanceColor!.needsUpdate = true;
 }
 
+let ready = false;
+const replay = document.querySelector("video")!;
 let previous = performance.now();
 function frame(now: number) {
+  if (replay.src) {
+    bot.terminate();
+    return;
+  }
   const dt = Math.min(0.08, (now - previous) / 1000);
   previous = now;
   time.value += dt;
@@ -436,6 +442,10 @@ function frame(now: number) {
   camera.updateMatrixWorld();
   animate(dt);
   renderer.render(scene, camera);
+  if (!ready && moves.length) {
+    ready = true;
+    canvas.dispatchEvent(new Event("hexasready"));
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

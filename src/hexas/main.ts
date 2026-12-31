@@ -144,6 +144,10 @@ const palette = [0x266bff, 0xff2657, 0xffac0c, 0x35f943].map(
   (c) => new T.Color(c)
 );
 const inventory = inventories(palette.length);
+const counters = document.querySelectorAll<HTMLElement>("#wins output");
+counters.forEach((counter, i) => {
+  counter.style.color = "#" + palette[i].getHexString();
+});
 const haloCanvas = document.createElement("canvas");
 haloCanvas.width = haloCanvas.height = 128;
 const ctx = haloCanvas.getContext("2d")!;
@@ -312,7 +316,13 @@ function animate(dt: number) {
       flightDuration = 0;
       const move = moves[landed++];
       reflections.draw(move);
-      inventory.place(move, landed === moves.length);
+      const finished = landed === moves.length;
+      inventory.place(move, finished);
+      if (finished) {
+        inventory.seats.forEach((seat, i) => {
+          counters[i].textContent = String(seat.wins);
+        });
+      }
     }
   }
   inventory.update(dt);

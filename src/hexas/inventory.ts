@@ -8,6 +8,7 @@ export function inventories(playerCount: number) {
     remaining: total,
     blocked: false,
     winner: false,
+    wins: 0,
     dim: 0,
     clock: 0,
   }));
@@ -23,6 +24,7 @@ export function inventories(playerCount: number) {
     const low = Math.min(...seats.map((s) => s.remaining));
     seats.forEach((seat, i) => {
       seat.winner = finished && seat.remaining === low;
+      if (seat.winner) seat.wins++;
       seat.blocked = move.blocked[i];
     });
   }

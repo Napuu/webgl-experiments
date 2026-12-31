@@ -61,3 +61,16 @@ button:active {
 button:disabled {
   opacity: 0.35;
 }
+#wins {
+  position: fixed;
+  inset: max(10px, 2vmin) max(10px, 2.5vmin);
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: space-between;
+  pointer-events: none;
+  user-select: none;
+  font: 600 clamp(14px, 2vmin, 20px) system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px currentColor;
+  opacity: 0.8;
+}

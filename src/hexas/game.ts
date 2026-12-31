@@ -58,7 +58,7 @@ function* legalMoves(seat: Seat) {
   }
 }
 
-export function play(): Move[] {
+export function play(match: number): Move[] {
   const players = Array.from({ length: 4 }, () => ({
     used: new Set<number>(),
     blocked: new Set<number>(),
@@ -69,7 +69,7 @@ export function play(): Move[] {
   // Inventory IDs run left to right across each row of the screen.
   const clockwise = [0, 1, 3, 2];
   for (let turn = 0; passes < clockwise.length; turn++) {
-    const player = clockwise[turn % clockwise.length];
+    const player = clockwise[(match + turn) % clockwise.length];
     const seat = players[player];
     let best: Placement | undefined,
       high = -Infinity;

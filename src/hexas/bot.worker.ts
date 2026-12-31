@@ -1,2 +1,4 @@
 import { play } from "./game";
-self.onmessage = () => self.postMessage(play());
+
+let match = 0;
+self.onmessage = () => self.postMessage(play(match++));

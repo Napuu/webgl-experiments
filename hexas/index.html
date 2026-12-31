@@ -51,7 +51,7 @@
         height: 100vh;
         object-fit: contain;
       }
-      body.video canvas, body.video #controls, body:not(.video) video {
+      body.video canvas, body.video #controls, body.video #wins, body:not(.video) video {
         display: none;
       }
       canvas {
@@ -63,13 +63,19 @@
         user-select: none;
       }
     </style>
-    <script type="module" crossorigin src="/webgl-experiments/assets/hexas.36f07cba.js"></script>
+    <script type="module" crossorigin src="/webgl-experiments/assets/hexas.289757b5.js"></script>
     <link rel="modulepreload" crossorigin href="/webgl-experiments/assets/modulepreload-polyfill.c7c6310f.js">
   </head>
   <body>
     <canvas
       aria-label="Infinite Blokus-like game being played with somewhat realistic moves. Drag to rotate and tilt. Tap for controls. Click or press Space to toggle audio. Press M to toggle music and S to toggle piece sounds. Plus and minus adjust turn speed. Zero resets it."
     ></canvas>
+    <div id="wins" role="group" aria-label="Wins">
+      <output aria-label="Blue wins">0</output>
+      <output aria-label="Red wins">0</output>
+      <output aria-label="Yellow wins">0</output>
+      <output aria-label="Green wins">0</output>
+    </div>
     <div id="controls" role="group" aria-label="Playback controls">
       <button id="slower" aria-label="Slower turns">−</button>
       <button id="pace" aria-label="Reset turn speed"></button>

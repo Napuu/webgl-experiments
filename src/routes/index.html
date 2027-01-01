@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Routes</title>
+    <style>
+      body {
+        margin: 0;
+        background: #142035;
+        color: #edcdd2;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      footer {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        font: 11px system-ui;
+        background: #142035d9;
+        padding: 5px 9px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      aria-label="A* exploring roads between random points in the Helsinki region"
+    ></canvas>
+    <footer>
+      <a href="https://www.openstreetmap.org/copyright"
+        >© OpenStreetMap contributors</a
+      >
+      · <a href="./roads.bin" download>ODbL data</a>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

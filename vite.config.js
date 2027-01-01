@@ -9,6 +9,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        routes: resolve(__dirname, "src/routes/index.html"),
+        maze: resolve(__dirname, "src/maze/index.html"),
         hexas: resolve(__dirname, "src/hexas/index.html"),
         fell: resolve(__dirname, "src/fell/index.html"),
         particles1: resolve(__dirname, "src/particles1/index.html"),

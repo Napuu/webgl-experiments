@@ -2,6 +2,9 @@ import { network } from "./network";
 
 const canvas = document.querySelector("canvas")!;
 const ctx = canvas.getContext("2d")!;
+// Extent of the road extract in metres (see scripts/routes.py).
+const mapWidth = 36200,
+  mapHeight = 26700;
 const smooth = (t: number) => {
   const u = Math.max(0, Math.min(1, t));
   return u * u * (3 - 2 * u);
@@ -27,8 +30,26 @@ function start(roads: ReturnType<typeof network>) {
     ctx.scale(dpr, dpr);
     ctx.lineCap = ctx.lineJoin = "round";
 
+    // Zoom in slightly so the viewport can follow the trip without ever
+    // showing past the edge of the road extract.
+    const cover = Math.max(w / mapWidth, h / mapHeight);
+    const minScale = cover * 1.1;
+    const marginX = (mapWidth - (w / minScale) * 0.84) / 2;
+    const marginY = (mapHeight - (h / minScale) * 0.8) / 2;
+    // Pick endpoints only from the interior that fits in such a viewport.
+    const random = () => {
+      for (;;) {
+        const i = Math.floor(Math.random() * count);
+        if (
+          x(i) > marginX &&
+          x(i) < mapWidth - marginX &&
+          y(i) > marginY &&
+          y(i) < mapHeight - marginY
+        )
+          return i;
+      }
+    };
     // Favor trips across town, with room for both endpoints on narrow screens.
-    const random = () => Math.floor(Math.random() * count);
     const from = random();
     let goal = random();
     for (let tries = 0; tries < 100; tries++) {
@@ -52,21 +73,26 @@ function start(roads: ReturnType<typeof network>) {
       top = Math.min(top, y(i));
       bottom = Math.max(bottom, y(i));
     }
-    const scale = Math.min(
-      Math.max(w / 36200, h / 26700),
-      (w * 0.84) / (right - left),
-      (h * 0.8) / (bottom - top)
+    const scale = Math.max(
+      cover,
+      Math.min(
+        minScale,
+        (w * 0.84) / (right - left),
+        (h * 0.8) / (bottom - top)
+      )
     );
-    // Center the regional map unless doing so would cut off the trip.
+    // Center the regional map unless doing so would cut off the trip, while
+    // keeping the whole viewport within the extract.
     function offset(view: number, extent: number, min: number, max: number) {
       const center = (view - extent * scale) / 2;
-      return Math.max(
+      const desired = Math.max(
         view * 0.08 - min * scale,
         Math.min(center, view * 0.92 - max * scale)
       );
+      return Math.min(0, Math.max(view - extent * scale, desired));
     }
-    const dx = offset(w, 36200, left, right),
-      dy = offset(h, 26700, top, bottom);
+    const dx = offset(w, mapWidth, left, right),
+      dy = offset(h, mapHeight, top, bottom);
     const X = (i: number) => dx + x(i) * scale;
     const Y = (i: number) => dy + y(i) * scale;
 

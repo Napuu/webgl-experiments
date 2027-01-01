@@ -230,12 +230,59 @@ function start(roads: ReturnType<typeof network>) {
   requestAnimationFrame(animate);
 }
 
-fetch("./roads.bin")
-  .then((response) => {
-    if (!response.ok) throw new Error("Road data unavailable");
-    return response.arrayBuffer();
+const loading = document.querySelector<HTMLElement>("#loading")!;
+const fill = loading.querySelector<HTMLElement>(".fill")!;
+
+function setProgress(fraction: number) {
+  const percent = Math.min(1, Math.max(0, fraction)) * 100;
+  fill.style.width = `${percent}%`;
+  loading.setAttribute("aria-valuenow", String(Math.round(percent)));
+}
+
+function hideLoading() {
+  loading.classList.add("done");
+  loading.setAttribute("aria-hidden", "true");
+  setTimeout(() => loading.remove(), 800);
+}
+
+async function loadRoads(): Promise<ArrayBuffer> {
+  const response = await fetch("./roads.bin");
+  if (!response.ok) throw new Error("Road data unavailable");
+  // A compressed response's Content-Length is the compressed size, which
+  // doesn't match the decompressed bytes read from the stream.
+  const total = response.headers.get("content-encoding")
+    ? 0
+    : Number(response.headers.get("content-length")) || 0;
+  if (!response.body) return response.arrayBuffer();
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.length;
+    if (total) setProgress(received / total);
+  }
+  const buffer = new ArrayBuffer(received);
+  const data = new Uint8Array(buffer);
+  let offset = 0;
+  for (const chunk of chunks) {
+    data.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return buffer;
+}
+
+loadRoads()
+  .then(async (data) => {
+    setProgress(1);
+    // Let the finished progress paint before parsing and building the paths.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    start(network(data));
+    hideLoading();
   })
-  .then((data) => start(network(data)))
   .catch(() => {
+    hideLoading();
     document.body.append("Unable to load the Helsinki road network.");
   });
